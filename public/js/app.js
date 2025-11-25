@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const chips = document.querySelectorAll('[data-filter]');
   const productCards = document.querySelectorAll('[data-category]');
   const addToCartButtons = document.querySelectorAll('[data-add-cart]');
   const cartCountEls = document.querySelectorAll('[data-cart-count]');
@@ -58,21 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 1200);
   };
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((el) => el.classList.remove('active'));
-      chip.classList.add('active');
-      const filter = chip.dataset.filter;
-
-      productCards.forEach((card) => {
-        if (filter === 'all' || card.dataset.category === filter) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
+  // Category filtering moved server-side (links with ?categorie=ID&page=N). No client-side filtering needed.
 
   addToCartButtons.forEach((button) => {
     button.addEventListener('click', () => {

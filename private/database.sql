@@ -78,10 +78,17 @@ INSERT INTO categories (name) VALUES
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 INSERT INTO products (category_id, name, price, image, description) VALUES
-((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 1', 4500, 'https://placehold.co/600x400?text=Produit+1', 'Un produit incontournable pour votre quotidien.'),
-((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 2', 3200, 'https://placehold.co/600x400?text=Produit+2', 'Une solution simple et efficace.'),
-((SELECT id FROM categories WHERE name='Categorie 2'), 'Produit 3', 6200, 'https://placehold.co/600x400?text=Produit+3', 'Nouvelle collection saisonnière.'),
-((SELECT id FROM categories WHERE name='Categorie 3'), 'Produit 4', 2500, 'https://placehold.co/600x400?text=Produit+4', 'Le bon plan du moment.')
+((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 1', 4500, 'https://placehold.co/600x400?text=Produit+1', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'),
+((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 2', 3200, 'https://placehold.co/600x400?text=Produit+2', 'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s'),
+((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 3', 6200, 'https://placehold.co/600x400?text=Produit+3', 'when an unknown printer took a galley of type and scrambled it to make a type specimen book.'),
+((SELECT id FROM categories WHERE name='Categorie 2'), 'Produit 4', 2500, 'https://placehold.co/600x400?text=Produit+4', 'It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.'),
+((SELECT id FROM categories WHERE name='Categorie 2'), 'Produit 5', 4500, 'https://placehold.co/600x400?text=Produit+5', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.'),
+((SELECT id FROM categories WHERE name='Categorie 2'), 'Produit 6', 3200, 'https://placehold.co/600x400?text=Produit+6', 'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s'),
+((SELECT id FROM categories WHERE name='Categorie 3'), 'Produit 7', 6200, 'https://placehold.co/600x400?text=Produit+7', 'when an unknown printer took a galley of type and scrambled it to make a type specimen book.'),
+((SELECT id FROM categories WHERE name='Categorie 3'), 'Produit 8', 2500, 'https://placehold.co/600x400?text=Produit+8', 'It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.'),
+((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 9', 3200, 'https://placehold.co/600x400?text=Produit+6', 'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s'),
+((SELECT id FROM categories WHERE name='Categorie 1'), 'Produit 10', 6200, 'https://placehold.co/600x400?text=Produit+7', 'when an unknown printer took a galley of type and scrambled it to make a type specimen book.'),
+((SELECT id FROM categories WHERE name='Categorie 2'), 'Produit 11', 2500, 'https://placehold.co/600x400?text=Produit+8', 'It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.')
 ON DUPLICATE KEY UPDATE price = VALUES(price);
 
 INSERT INTO product_reviews (product_id, author_name, avis, stars) VALUES

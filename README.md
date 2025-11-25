@@ -63,3 +63,12 @@ supprimer require_admin(); dans ligne 4 dans admin/includes/header.php
 
 Les fichiers racine (`index.php`, `produits.php`, `apropos.html`) redirigent automatiquement vers le portail client. Ajustez/étendez selon vos besoins.
 
+### Filtrage et pagination des produits
+
+- Les filtres de catégorie sur la page `client/products.php` utilisent désormais des liens GET au lieu de filtrage côté client. Exemples d'URL :
+   - `products.php?categorie=3&page=1` — montre la page 1 des produits pour la catégorie id=3
+   - `products.php?page=2` — page 2 pour l'ensemble des produits
+- Pagination : chaque page montre au maximum 6 produits. Les contrôles de navigation (Précédent / Suivant / numéros de page) apparaissent quand il y a plusieurs pages.
+
+Si vous aviez custom JS qui utilisait les chips pour filtrer côté client, vous pouvez supprimer la logique client-side (elle a été désactivée), car le filtrage se fait maintenant côté serveur.
+

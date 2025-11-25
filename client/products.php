@@ -3,10 +3,40 @@ declare(strict_types=1);
 $pageTitle = 'Template — Catalogue';
 require __DIR__ . '/includes/header.php';
 
+// jib les cat
 $res = $connection->query("SELECT id, name, LOWER(REPLACE(name, ' ', '-')) AS slug FROM categories ORDER BY name ASC");
 $categories = $res ? $res->fetch_all(MYSQLI_ASSOC) : [];
 
-$pRes = $connection->query("SELECT p.*, c.name AS category_name, LOWER(REPLACE(IFNULL(c.name, 'collection'), ' ', '-')) AS category_slug FROM products p LEFT JOIN categories c ON c.id = p.category_id ORDER BY p.created_at DESC");
+// pagination + filtre par catégorie
+$perPage = 4;
+$page = max(1, (int)($_GET['page'] ?? 1)); //min 1
+$categoryId = isset($_GET['categorie']) ? (int)$_GET['categorie'] : 0;
+
+// wach nzido fl where
+$where = '';
+$params = [];
+// ida kayn cat filter
+if ($categoryId > 0) {
+    $where = 'WHERE p.category_id = ' . $categoryId;
+}
+
+// total pour pagination (jib total bach n3rfo ch7al kayn)
+$countSql = "SELECT COUNT(*) AS total FROM products p " . ($categoryId > 0 ? "WHERE p.category_id = $categoryId" : "");
+$countRes = $connection->query($countSql);
+$total = 0;
+if ($countRes) {
+    $r = $countRes->fetch_assoc();
+    $total = (int)($r['total'] ?? 0);
+}
+
+$totalPages = (int)ceil($total / $perPage);
+$page = min($page, max(1, $totalPages));
+$offset = ($page - 1) * $perPage;
+
+$pSql = "SELECT p.*, c.name AS category_name, LOWER(REPLACE(IFNULL(c.name, 'collection'), ' ', '-')) AS category_slug FROM products p LEFT JOIN categories c ON c.id = p.category_id "
+    . ($where ? ($where . ' ') : '')
+    . "ORDER BY p.created_at DESC LIMIT $offset, $perPage";
+$pRes = $connection->query($pSql);
 $products = $pRes ? $pRes->fetch_all(MYSQLI_ASSOC) : [];
 ?>
 
@@ -21,9 +51,15 @@ $products = $pRes ? $pRes->fetch_all(MYSQLI_ASSOC) : [];
 
     <div class="section-title" style="margin-top: 0;">
         <div class="chip-group">
-            <span class="chip active" data-filter="all">Tous</span>
-            <?php foreach ($categories as $cat): ?>
-                <span class="chip" data-filter="<?= sanitize($cat['slug']); ?>"><?= sanitize($cat['name']); ?></span>
+            <?php
+            $baseUrl = basename($_SERVER['PHP_SELF']);
+            $isAllActive = ($categoryId === 0);
+            ?>
+            <a class="chip<?= $isAllActive ? ' active' : ''; ?>" href="<?= sanitize($baseUrl); ?>?page=1">Tous</a>
+            <?php foreach ($categories as $cat):
+                $isActive = ($categoryId === (int)$cat['id']);
+            ?>
+                <a class="chip<?= $isActive ? ' active' : ''; ?>" href="<?= sanitize($baseUrl); ?>?categorie=<?= (int)$cat['id']; ?>&page=1"><?= sanitize($cat['name']); ?></a>
             <?php endforeach; ?>
         </div>
     </div>
@@ -69,5 +105,22 @@ $products = $pRes ? $pRes->fetch_all(MYSQLI_ASSOC) : [];
             <?php endforeach; ?>
         <?php endif; ?>
     </section>
+
+    <?php if ($total > 0 && $totalPages > 1): ?>
+        <nav class="pagination" aria-label="Pagination" style="display:flex; gap:0.5rem; justify-content:center; margin: 2rem 0;">
+            <?php
+            $queryCategory = $categoryId > 0 ? '&categorie=' . $categoryId : '';
+            $prev = max(1, $page - 1);
+            $next = min($totalPages, $page + 1);
+            ?>
+            <a class="btn" href="<?= sanitize($baseUrl); ?>?page=<?= $prev . $queryCategory; ?>">&laquo; Précédent</a>
+
+            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                <a class="btn<?= $i === $page ? ' btn-primary' : ''; ?>" href="<?= sanitize($baseUrl); ?>?page=<?= $i . $queryCategory; ?>"><?= $i; ?></a>
+            <?php endfor; ?>
+
+            <a class="btn" href="<?= sanitize($baseUrl); ?>?page=<?= $next . $queryCategory; ?>">Suivant &raquo;</a>
+        </nav>
+    <?php endif; ?>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
