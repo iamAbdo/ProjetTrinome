@@ -23,3 +23,34 @@ function redirect(string $path): void
     exit;
 }
 
+/**
+ * Persist a short description of what the current admin just performed.
+ */
+function log_admin_action(string $action, ?int $adminId = null): void
+{
+    global $connection;
+
+    if ($action === '') {
+        return;
+    }
+
+    $adminId = $adminId ?? (int)($_SESSION['admin_id'] ?? 0);
+
+    if ($adminId <= 0 || !$connection instanceof mysqli) {
+        return;
+    }
+
+    try {
+        $stmt = $connection->prepare('INSERT INTO admin_logs (admin_id, action) VALUES (?, ?)');
+
+        if (!$stmt) {
+            return;
+        }
+
+        $stmt->bind_param('is', $adminId, $action);
+        $stmt->execute();
+    } catch (Throwable $exception) {
+        // Logging must never break the main action.
+    }
+}
+

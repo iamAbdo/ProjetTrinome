@@ -48,17 +48,22 @@ $products = $pRes ? $pRes->fetch_all(MYSQLI_ASSOC) : [];
                         <h3><?= sanitize($product['name']); ?></h3>
                         <p style="color: var(--muted);"><?= sanitize($product['description'] ?? 'Pièce iconique imaginée pour une expérience sensuelle et durable.'); ?></p>
                         <div class="price"><?= number_format((float)$product['price'], 0, ',', ' '); ?> DA</div>
-                        <button
-                            class="btn btn-primary"
-                            type="button"
-                            data-add-cart
-                            data-id="<?= (int)$product['id']; ?>"
-                            data-name="<?= sanitize($product['name']); ?>"
-                            data-price="<?= (float)$product['price']; ?>"
-                            data-image="<?= sanitize($product['image'] ?? ''); ?>"
-                        >
-                            Ajouter au panier
-                        </button>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <a class="btn" href="produit-detail.php?id=<?= (int)$product['id']; ?>">
+                                Voir le produit
+                            </a>
+                            <button
+                                class="btn btn-primary"
+                                type="button"
+                                data-add-cart
+                                data-id="<?= (int)$product['id']; ?>"
+                                data-name="<?= sanitize($product['name']); ?>"
+                                data-price="<?= (float)$product['price']; ?>"
+                                data-image="<?= sanitize($product['image'] ?? ''); ?>"
+                            >
+                                Ajouter au panier
+                            </button>
+                        </div>
                     </div>
                 </article>
             <?php endforeach; ?>

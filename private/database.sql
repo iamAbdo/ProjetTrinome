@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS binome_shop2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE binome_shop2;
+CREATE DATABASE IF NOT EXISTS trinome_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE trinome_shop;
 
 CREATE TABLE IF NOT EXISTS categories (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -22,6 +22,14 @@ CREATE TABLE IF NOT EXISTS admins (
   email VARCHAR(255) NOT NULL UNIQUE,
   hashed_pass VARCHAR(255) NOT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS admin_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT NOT NULL,
+  action VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS orders (
@@ -52,6 +60,16 @@ CREATE TABLE IF NOT EXISTS order_items (
   FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS product_reviews (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  author_name VARCHAR(150),
+  avis TEXT NOT NULL,
+  stars TINYINT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 
 
 INSERT INTO categories (name) VALUES
@@ -64,6 +82,11 @@ INSERT INTO products (category_id, name, price, image, description) VALUES
 ((SELECT id FROM categories WHERE name='Categorie 2'), 'Produit 3', 6200, 'https://placehold.co/600x400?text=Produit+3', 'Nouvelle collection saisonnière.'),
 ((SELECT id FROM categories WHERE name='Categorie 3'), 'Produit 4', 2500, 'https://placehold.co/600x400?text=Produit+4', 'Le bon plan du moment.')
 ON DUPLICATE KEY UPDATE price = VALUES(price);
+
+INSERT INTO product_reviews (product_id, author_name, avis, stars) VALUES
+((SELECT id FROM products WHERE name='Produit 1' LIMIT 1), 'Nadia', 'Très bonne qualité, conforme aux photos.', 5),
+((SELECT id FROM products WHERE name='Produit 1' LIMIT 1), 'Hicham', 'Livraison lente', 2)
+ON DUPLICATE KEY UPDATE avis = VALUES(avis);
 
 INSERT INTO admins (email, hashed_pass)
 VALUES ('test@test.dz', '$2y$10$/l4FaFBO1j/uv3RyxjvZ..C7fkXuWpx8XaFP2JcwW2GMKfz4BP9LW')

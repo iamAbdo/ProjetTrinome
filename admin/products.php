@@ -70,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param('sdiss', $pName, $pPrice, $pCategory, $pImage, $pDescription);
             $stmt->execute();
             $message = 'Produit ajouté avec succès.';
+            log_admin_action(sprintf('Ajout produit "%s"', $pName));
 
             // cas de modification
         } elseif ($intent === 'update') {
@@ -126,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param('sdissi', $uName, $uPrice, $uCategory, $uImage, $uDescription, $uId);
             $stmt->execute();
             $message = 'Produit mis à jour.';
+            log_admin_action(sprintf('Mise à jour produit #%s', $uId));
 
             // cas de suppression
         } elseif ($intent === 'delete') {
@@ -170,6 +172,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $delStmt->bind_param('i', $delId);
             $delStmt->execute();
             $message = 'Produit supprimé.';
+            log_admin_action(sprintf('Suppression produit #%d', $delId));
         }
 
 

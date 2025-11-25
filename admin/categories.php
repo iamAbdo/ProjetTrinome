@@ -23,6 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // crud
             $stmt->bind_param('s', $name);
             $stmt->execute();
             $message = 'Catégorie ajoutée.';
+            log_admin_action(sprintf('Ajout catégorie "%s"', $name));
         } elseif ($intent === 'update' && $name !== '') {
             $stmt = $connection->prepare('UPDATE categories SET name = ? WHERE id = ?');
 
@@ -34,6 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // crud
             $stmt->bind_param('si', $name, $id);
             $stmt->execute();
             $message = 'Catégorie mise à jour.';
+            log_admin_action(sprintf('Mise à jour catégorie #%d', $id));
         } elseif ($intent === 'delete') {
             $stmt = $connection->prepare('DELETE FROM categories WHERE id = ?');
 
@@ -45,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { // crud
             $stmt->bind_param('i', $id);
             $stmt->execute();
             $message = 'Catégorie supprimée.';
+            log_admin_action(sprintf('Suppression catégorie #%d', $id));
         } else {
             $isError = true;
             $message = 'Merci de renseigner un nom.';

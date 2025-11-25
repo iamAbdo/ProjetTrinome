@@ -36,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param('ss', $email, $hash);
             $stmt->execute();
             $message = 'Administrateur ajouté avec succès.';
+            log_admin_action(sprintf('Ajout administrateur "%s"', $email));
         } elseif ($intent === 'delete') {
             // fasi compte
             $adminId = (int)($_POST['admin_id'] ?? 0);
@@ -64,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param('i', $adminId);
             $stmt->execute();
             $message = 'Administrateur retiré.';
+            log_admin_action(sprintf('Suppression administrateur #%d', $adminId));
         }
     } catch (Throwable $exception) {
         $isError = true;

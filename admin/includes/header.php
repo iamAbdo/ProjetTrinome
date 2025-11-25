@@ -23,6 +23,7 @@ $activePage = $activePage ?? '';
         <a href="orders.php" class="<?= $activePage === 'orders' ? 'active' : ''; ?>">Commandes</a>
         <a href="contact.php" class="<?= $activePage === 'contacts' ? 'active' : ''; ?>">Contacts</a>
         <a href="admins.php" class="<?= $activePage === 'admins' ? 'active' : ''; ?>">Administrateurs</a>
+        <a href="logs.php" class="<?= $activePage === 'logs' ? 'active' : ''; ?>">Journal</a>
         <a href="logout.php" style="margin-top: auto;">Se déconnecter</a>
     </aside>
     <main class="admin-content">
