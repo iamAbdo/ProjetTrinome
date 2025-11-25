@@ -21,6 +21,7 @@ $activePage = $activePage ?? '';
         <a href="products.php" class="<?= $activePage === 'products' ? 'active' : ''; ?>">Produits</a>
         <a href="categories.php" class="<?= $activePage === 'categories' ? 'active' : ''; ?>">Catégories</a>
         <a href="orders.php" class="<?= $activePage === 'orders' ? 'active' : ''; ?>">Commandes</a>
+        <a href="reviews.php" class="<?= $activePage === 'reviews' ? 'active' : ''; ?>">Avis</a>
         <a href="contact.php" class="<?= $activePage === 'contacts' ? 'active' : ''; ?>">Contacts</a>
         <a href="admins.php" class="<?= $activePage === 'admins' ? 'active' : ''; ?>">Administrateurs</a>
         <a href="logs.php" class="<?= $activePage === 'logs' ? 'active' : ''; ?>">Journal</a>

@@ -1,3 +1,4 @@
+Drop database if exists trinome_shop;
 CREATE DATABASE IF NOT EXISTS trinome_shop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE trinome_shop;
 
